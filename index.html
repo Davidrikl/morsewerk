@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101113">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Morsewerk">
+  <meta name="description" content="Morsezeichen hören, senden und nachschlagen. Übe offline mit der Koch-Methode und prüfe deinen Rhythmus.">
+  <title>Morsewerk – Gehörtraining</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318191c'/%3E%3Cpath d='M12 28v8m10-17v26m10-34v42m10-29v16m10-13v10' stroke='%23ff7848' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAAM1BMVEUaGx4oISE3JyNFLCZTMiliOCtwPi5+RDGNSjSbTzapVTm3WzzGYT7UZ0HibETxckb/eElyd5AAAAABfklEQVR42u3bXU+DMBhA4ZUy1zFG3///a82mwyYuMYsQOXKeSy70JAKWfhwOkiRJkiRJkiRJkiRJG5aGGlGHRGrONe5q5jR3n80RtcNEX2J2wdzQ0aDc1n0b3RtttNFG/6fofCqnjhWdx4//fAkU/RgaxZQw0WkeGsWIiT49y9t69NjknSnRtckbKdHxYnTue1p0uf1h/v7L8ZXodH28HTtO9Hm+dsVE5+biGyW6xFY+d1+Ibl/pEzE66NGpTLf34HpzUbnv08LR+bruw3mc7g9Rt2T0/PKOOK7RPMT3WcVfR5d1n86vUWhNy0VPq46tmuF+DMtFtxfL8jd089MrJbr8+DuNNtpoo4022mijjTbaaKON3ks08sMWOYWAnKxhTosxJyCZU73QSfVdL19gFoqQS3LIxU/kMjNzQR+5deKwlU0qyO1AyI1XyC1uyM2EyG2bzA2yzK3ITxhttNFG7ygaebQPeYiSeVwVeTCYeQRbkiRJkiRJkiRJkiTtzzvA58XHJHPJgwAAAABJRU5ErkJggg==">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="headphones" viewBox="0 0 24 24"><path d="M3 15v-3a9 9 0 0 1 18 0v3M3 15a2 2 0 0 1 2-2h3v8H6a3 3 0 0 1-3-3zM21 15a2 2 0 0 0-2-2h-3v8h2a3 3 0 0 0 3-3z"/></symbol>
+    <symbol id="radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8 7.5a6 6 0 0 0 0 9m8-9a6 6 0 0 1 0 9M5 4a10.7 10.7 0 0 0 0 16M19 4a10.7 10.7 0 0 1 0 16"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9.3 9a2.8 2.8 0 1 1 4.3 2.3Q12 12 12 13.6m0 3.2v.1"/></symbol>
+    <symbol id="soundOn" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4q0-2 2-1l13 8q1.6 1 0 2L8 21q-2 1-2-1z" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></symbol>
+    <symbol id="repeat" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></symbol>
+    <symbol id="keyboard" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2.5"/><path d="M5 9h.1M8.5 9h.1M12 9h.1M15.5 9h.1M19 9h.1M5 12h.1M8.5 12h.1M12 12h.1M15.5 12h.1M19 12h.1M8 15.5h8"/></symbol>
+    <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20v-6m7.5 6V9M19 20V4" stroke-width="2.6"/></symbol>
+    <symbol id="flame" viewBox="0 0 24 24"><path d="M12 22c5 0 8-3.5 8-8 0-3.2-1.6-6-4-8 .4 2.6-.4 3.5-1.5 4C14.3 6.5 12 3.3 9 2c1.2 6-5 7.3-5 12 0 4.5 3 8 8 8z"/><path d="M9 21c-1.4-3 1-5.3 3-7 0 2.5 4.4 3.1 3 7"/></symbol>
+    <symbol id="cup" viewBox="0 0 24 24"><path d="M6.5 3h11v6a5.5 5.5 0 0 1-11 0zM6 5H2v2q0 5 6 5m10-7h4v2q0 5-6 5m-6 3q0 4-2 6m6-6q0 4 2 6M6 21h12"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><circle cx="8" cy="5" r="2.1"/><circle cx="16" cy="12" r="2.1"/><circle cx="8" cy="19" r="2.1"/><path d="M3 5h3m4 0h11m-18 7h11m4 0h3M3 19h3m4 0h11"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.15"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="2.5"/></symbol>
+    <symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m0 8 3-4m3-2 2-2"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m-10 0 1.5 15h11L19 6m-9 4v7m4-7v7"/></symbol>
+  </svg>
+
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="#hoeren" aria-label="Morsewerk, Startseite">
+        <svg viewBox="0 0 38 36" aria-hidden="true"><path d="M3 15v6m8-13v20m8-25v30m8-22v14m8-11v8" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"/></svg>
+        Morsewerk
+      </a>
+      <nav aria-label="Übungen">
+        <a href="#hoeren" aria-current="page"><svg class="icon"><use href="#headphones"/></svg>Hören</a>
+        <a href="#senden"><svg class="icon"><use href="#radio"/></svg>Senden</a>
+        <a href="#spickzettel"><svg class="icon"><use href="#book"/></svg>Spickzettel</a>
+      </nav>
+      <div class="tools">
+        <span id="offline" role="status">Lokal</span>
+        <button id="openHelp" class="icon-button" aria-label="Hilfe und Installation" title="Hilfe und Installation"><svg class="icon"><use href="#help"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <div class="row"><h1 id="title">Gehörtraining</h1><span class="tag" id="method">Koch-Methode</span></div>
+      <p id="subtitle">Höre das Signal und wähle das passende Zeichen.</p>
+    </div>
+    <noscript>Bitte aktiviere JavaScript, um Morsewerk zu nutzen.</noscript>
+    <p id="storageWarning" role="alert" hidden>Der Browser blockiert das Speichern. Dein Fortschritt gilt nur für diese Sitzung.</p>
+    <p id="audioWarning" role="alert" hidden>Audio konnte nicht gestartet werden. Prüfe die Tonfreigabe und tippe erneut.</p>
+
+    <div class="layout">
+      <div class="workspace">
+        <section class="panel" id="listen" aria-label="Gehörtraining">
+          <div class="receiver">
+            <div class="spread receiver-top">
+              <span class="status" id="listenStatus" aria-live="polite">Bereit</span>
+              <div id="volumeControl" class="row">
+                <button id="muteButton" class="icon-button" aria-label="Stummschalten"><svg class="icon"><use href="#soundOn"/></svg></button>
+                <input type="range" min="0" max="100" step="1" id="volume" aria-label="Lautstärke">
+              </div>
+            </div>
+            <div class="scope" aria-hidden="true">
+              <svg id="wave" viewBox="0 0 660 160" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="spectrum">
+                    <stop stop-color="#ff643d" stop-opacity=".18"/>
+                    <stop offset=".18" stop-color="#ff7040"/>
+                    <stop offset=".5" stop-color="#ff9561"/>
+                    <stop offset=".82" stop-color="#ff7040"/>
+                    <stop offset="1" stop-color="#ff643d" stop-opacity=".18"/>
+                  </linearGradient>
+                </defs>
+                <path id="bars" stroke="url(#spectrum)" stroke-width="3.15" stroke-linecap="round" fill="none"/>
+              </svg>
+            </div>
+            <div class="action-row">
+              <button class="primary" id="listenButton"><svg class="icon"><use href="#play"/></svg><span>Training starten</span></button>
+              <button class="secondary square" id="pauseButton" aria-label="Training pausieren" title="Training pausieren" hidden><svg class="icon"><use href="#pause"/></svg></button>
+            </div>
+          </div>
+          <div class="answers">
+            <div class="spread">
+              <h2>Deine Antwort</h2>
+              <label class="switch">Morsecode <input id="showCode" type="checkbox" checked></label>
+            </div>
+            <div id="choices"></div>
+            <div class="hint" id="answerHint" role="status"></div>
+          </div>
+        </section>
+
+        <section id="send" hidden aria-label="Sendetraining">
+          <div class="panel">
+            <div class="receiver">
+              <div class="spread receiver-top" id="sendTop">
+                <span class="status" id="sendStatus">Bereit</span>
+              </div>
+              <div class="decode">
+                <div id="decoded" aria-live="polite">–</div>
+                <div id="liveCode" class="code"></div>
+              </div>
+              <div class="spread transcript">
+                <output id="message" aria-label="Gesendeter Text"></output>
+                <button class="icon-button" id="clearSend" aria-label="Sendetraining leeren" title="Leeren"><svg class="icon"><use href="#trash"/></svg></button>
+              </div>
+            </div>
+            <div class="pad-area">
+              <button class="morse-pad" id="pad" aria-keyshortcuts="Space">
+                <svg class="icon"><use href="#radio"/></svg>Morse-Taste
+              </button>
+              <div class="hint"><svg class="icon"><use href="#keyboard"/></svg>Gedrückt halten oder die Leertaste nutzen</div>
+            </div>
+          </div>
+          <div class="panel detail">
+            <div class="spread"><h2>Rhythmus-Check</h2><strong id="score" aria-live="polite"></strong></div>
+            <p class="note" id="rhythmHint"></p>
+            <div id="analysis" hidden>
+              <div id="timeline" aria-label="Zeitachse"></div>
+              <table>
+                <thead><tr><th>Element</th><th>Ist</th><th>Soll</th><th>Einheiten</th></tr></thead>
+                <tbody id="measurements"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="reference" aria-label="Text und Spickzettel" hidden>
+          <div class="panel detail">
+            <div class="spread" id="textTop"><h2><label for="plainText">Text in Morsecode</label></h2></div>
+            <textarea id="plainText" rows="3" spellcheck="false" placeholder="Text eingeben, z. B. SOS"></textarea>
+            <output id="translation" aria-label="Übersetzung"></output>
+            <p id="unsupported" class="note" hidden></p>
+            <div class="spread">
+              <button class="primary" id="playText" disabled><svg class="icon"><use href="#play"/></svg><span>Abspielen</span></button>
+              <button class="icon-button" id="clearText" aria-label="Text löschen" title="Text löschen"><svg class="icon"><use href="#trash"/></svg></button>
+            </div>
+          </div>
+          <div class="panel detail">
+            <h2>Spickzettel</h2>
+            <p class="note">Tippe auf ein Zeichen, um es anzuhören.</p>
+            <div id="alphabet"></div>
+          </div>
+        </section>
+      </div>
+
+      <aside>
+        <section class="panel detail progress" id="progress">
+          <div class="spread">
+            <h2><svg class="icon"><use href="#chart"/></svg>Fortschritt</h2>
+            <span id="level" class="level">Level 1</span>
+          </div>
+          <div class="spread attempts">
+            <span><b id="tries">0</b> / 20 Versuche</span>
+            <strong id="accuracy">0 %</strong>
+          </div>
+          <div id="history" role="img"></div>
+          <p class="note" id="goal"></p>
+          <div class="stats">
+            <div><svg class="icon"><use href="#flame"/></svg>Serie<b id="streak">0</b></div>
+            <div><svg class="icon"><use href="#cup"/></svg>Rekord<b id="record">0</b></div>
+          </div>
+        </section>
+        <section class="panel detail" id="timing" hidden>
+          <h2><svg class="icon"><use href="#timer"/></svg>Zielzeiten</h2>
+          <dl id="targets"></dl>
+          <p class="note">Zu schnell? Reduziere das Zeichentempo. Der Abstand bis zum nächsten Zeichen zählt als Zeichenpause.</p>
+          <div class="best row"><svg class="icon"><use href="#cup"/></svg>Bester Rhythmus <b id="bestRhythm">–</b></div>
+        </section>
+        <section class="panel detail sound" id="settings">
+          <div class="spread">
+            <h2><svg class="icon"><use href="#sliders"/></svg>Audio</h2>
+            <button id="resetAudio" class="icon-button" aria-label="Audio zurücksetzen" title="Audio zurücksetzen"><svg class="icon"><use href="#repeat"/></svg></button>
+          </div>
+          <div class="control">
+            <div class="spread"><label for="frequency">Frequenz</label><output for="frequency" id="hz"></output></div>
+            <input id="frequency" type="range" min="500" max="800" step="10">
+          </div>
+          <div class="control">
+            <div class="spread"><label for="speed">Zeichentempo</label><output for="speed" id="wpm"></output></div>
+            <input id="speed" type="range" min="5" max="35">
+          </div>
+          <div class="control" id="spacingControl">
+            <div class="spread">
+              <div class="row">
+                <label for="spacing">Farnsworth</label>
+                <button class="icon-button small" id="infoButton" aria-label="Was bedeutet Farnsworth?" aria-expanded="false" aria-controls="infoText"><svg class="icon"><use href="#info"/></svg></button>
+              </div>
+              <output for="spacing" id="effective"></output>
+            </div>
+            <input id="spacing" type="range" min="3" max="35" aria-describedby="infoText">
+            <p class="note" id="infoText" hidden>Das effektive Tempo in Wörtern pro Minute (WPM). Ein niedrigerer Wert verlängert die Pausen zwischen Zeichen und Wörtern. Bei gleichem Tempo sind die Pausen normal.</p>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="helpDialog" aria-labelledby="helpTitle">
+    <div class="spread">
+      <h2 id="helpTitle">Hilfe &amp; Installation</h2>
+      <form method="dialog"><button class="icon-button" aria-label="Schließen"><svg class="icon"><use href="#close"/></svg></button></form>
+    </div>
+    <h3>Hören nach der Koch-Methode</h3>
+    <p>Höre dir K und M vor dem Start über die Antworttasten an. Starte dann das Training. Antworte per Tastatur oder durch Tippen. Mit der Leertaste kannst du das Signal wiederholen. Schalte „Morsecode“ aus, um allein nach Gehör zu üben.</p>
+    <p>Ab 18 richtigen Antworten in den letzten 20 Versuchen kommt ein Buchstabe dazu. Jedes Level beginnt mit einer neuen Messung. Deine Serie zählt richtige Antworten in Folge.</p>
+    <h3>Senden</h3>
+    <p>Ein Dit dauert eine Einheit, ein Dah drei. Lasse zwischen Tönen eine Einheit, zwischen Zeichen drei und zwischen Wörtern sieben. Die Auswertung zeigt das letzte Zeichen mit seiner vorangehenden Pause. Nach mehr als zehn Einheiten beginnt eine neue Messung. „?“ in einem Rahmen bedeutet unbekannt.</p>
+    <h3>Audio</h3>
+    <p>WPM steht für Wörter pro Minute. Das Zeichentempo bestimmt die Dit-Länge. Farnsworth verlängert beim Hören und bei der Textwiedergabe die Abstände. Bei gleichem Tempo gelten normale Pausen.</p>
+    <h3>Offline nutzen</h3>
+    <p>Öffne die App einmal über HTTPS und warte auf „Offline bereit“. Auf dem iPhone in Safari „Teilen“ und „Zum Home-Bildschirm“ wählen. In anderen Browsern findest du die Installationsoption im Browsermenü.</p>
+    <p>Fortschritt, Rekorde und Einstellungen bleiben in diesem Browser. Wenn du die Websitedaten löschst, gehen sie verloren.</p>
+    <button class="secondary" id="resetProgress">Fortschritt zurücksetzen</button>
+  </dialog>
+</body>
+</html>
